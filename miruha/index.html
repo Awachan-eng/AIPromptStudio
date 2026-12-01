@@ -73,11 +73,17 @@ footer{text-align:center;padding:25px;color:#9aa8be;font-size:11px}
 <option value="a charming traditional Japanese house">和風の家</option>
 <option value="a beautiful snowy landscape">雪景色</option>
 <option value="a colorful amusement park">遊園地</option>
+<option value="a mysterious underground library">地下図書館</option>
+<option value="a floating island in the sky">空中に浮かぶ島</option>
+<option value="a gigantic greenhouse filled with flowers">巨大な温室</option>
+<option value="a magical clockwork city">歯車仕掛けの街</option>
+<option value="a glowing crystal cave">光る水晶洞窟</option>
+<option value="a miniature fantasy village">ミニチュアの村</option>
 </select>
 
 <label>シチュエーション</label>
 <select id="scene"><option value="">おまかせ</option></select>
-<div class="notice">季節に対応したイベントが表示されます。</div>
+<div class="notice">季節を選ぶと、その季節のイベントが表示されます。季節を指定しない場合は全季節の候補が表示されます。</div>
 
 <label>衣装</label>
 <select id="outfit"><option value="">おまかせ</option></select>
@@ -174,7 +180,7 @@ footer{text-align:center;padding:25px;color:#9aa8be;font-size:11px}
 
 <div class="section">
 <h2>💡 個性的なシーン提案</h2>
-<p style="font-size:13px;color:#8794aa">季節に合った珍しいシチュエーションを提案します。</p>
+<p style="font-size:13px;color:#8794aa">幻想的・非日常的なシチュエーションを提案します。</p>
 <button class="suggest" onclick="suggestScene()">💡 新しいアイデアを提案</button>
 <div id="idea" class="idea" style="display:none"></div>
 <button id="useIdea" class="secondary" style="display:none;margin-top:10px" onclick="applyIdea()">このアイデアを使う</button>
@@ -214,7 +220,6 @@ const STORAGE={
   history:"aiprompt_miruha_history"
 };
 
-// 季節別イベント
 const seasonalScenes={
   spring:[
     ["お花見","enjoying a cherry blossom viewing picnic"],
@@ -224,7 +229,12 @@ const seasonalScenes={
     ["春のピクニック","enjoying a picnic in a colorful spring meadow"],
     ["イースター","decorating colorful Easter eggs"],
     ["春の花祭り","visiting a beautiful spring flower festival"],
-    ["チューリップ畑","exploring a vast tulip garden"]
+    ["チューリップ畑","exploring a vast tulip garden"],
+    ["巨大な桜の時計塔","exploring a gigantic clock tower covered in cherry blossoms"],
+    ["花びらの滝","watching a waterfall made of countless colorful flower petals"],
+    ["空中チューリップ庭園","exploring a floating tulip garden above the clouds"],
+    ["春の気球旅行","riding a hot air balloon over a colorful spring landscape"],
+    ["花の迷路","wandering through an enormous maze of blooming flowers"]
   ],
   summer:[
     ["夏祭り","enjoying a traditional Japanese summer festival"],
@@ -234,7 +244,12 @@ const seasonalScenes={
     ["夏休み","enjoying a relaxing summer vacation"],
     ["かき氷","eating delicious shaved ice"],
     ["ひまわり畑","exploring a vast sunflower field"],
-    ["キャンプ","enjoying a summer camping trip"]
+    ["キャンプ","enjoying a summer camping trip"],
+    ["雲の上の遊園地","exploring an amusement park floating above the clouds"],
+    ["海底の宝物庫","discovering a treasure room beneath the ocean"],
+    ["巨大なラムネ工場","visiting a gigantic colorful ramune soda factory"],
+    ["星空の水族館","exploring an aquarium beneath a breathtaking starry sky"],
+    ["虹色の風鈴祭り","visiting a festival filled with enormous colorful wind chimes"]
   ],
   autumn:[
     ["紅葉狩り","admiring beautiful autumn leaves"],
@@ -244,7 +259,12 @@ const seasonalScenes={
     ["収穫祭","celebrating a colorful autumn harvest festival"],
     ["焼き芋","roasting sweet potatoes outdoors"],
     ["秋のピクニック","enjoying an autumn picnic"],
-    ["ハロウィンのお菓子作り","making cute Halloween sweets"]
+    ["ハロウィンのお菓子作り","making cute Halloween sweets"],
+    ["紅葉の空中列車","riding a train traveling through a sky filled with autumn leaves"],
+    ["巨大な本の迷宮","exploring a maze made of gigantic books"],
+    ["お菓子の城","visiting a magnificent castle made of sweets"],
+    ["魔法の収穫祭","celebrating a magical autumn harvest festival"],
+    ["どんぐりの小さな町","discovering a tiny village built from acorns and fallen leaves"]
   ],
   winter:[
     ["クリスマス","decorating a beautiful Christmas tree"],
@@ -254,7 +274,12 @@ const seasonalScenes={
     ["雪遊び","playing happily in the snow"],
     ["雪だるま作り","building a cute snowman"],
     ["バレンタイン","making handmade Valentine's Day chocolates"],
-    ["イルミネーション","admiring beautiful winter illuminations"]
+    ["イルミネーション","admiring beautiful winter illuminations"],
+    ["氷の宮殿","exploring a magnificent palace made of sparkling ice"],
+    ["雪の結晶研究所","studying enormous snow crystals in a magical laboratory"],
+    ["星空のクリスマス工房","preparing presents in a workshop beneath the stars"],
+    ["巨大な雪のドーム","exploring a gigantic transparent dome filled with falling snow"],
+    ["雪雲の上の街","visiting a town built on soft snowy clouds"]
   ]
 };
 
@@ -266,10 +291,17 @@ const commonScenes=[
   ["花のお世話","taking care of beautiful flowers"],
   ["探検","exploring a mysterious place"],
   ["星空観察","watching the beautiful night sky"],
-  ["プレゼントの準備","preparing a surprise gift"]
+  ["プレゼントの準備","preparing a surprise gift"],
+  ["巨大なぬいぐるみ作り","making an enormous fluffy plush toy"],
+  ["ガラス細工","crafting a delicate piece of colorful glass art"],
+  ["秘密基地作り","building a cozy secret hideout"],
+  ["ミニチュアの街","exploring a miniature town filled with tiny houses"],
+  ["空中庭園","wandering through a beautiful garden floating in the sky"],
+  ["巨大な本棚","organizing books on an unbelievably tall bookshelf"],
+  ["魔法の地図作り","drawing a map of a mysterious fantasy world"],
+  ["光る鉱石集め","collecting glowing crystals in a hidden cave"]
 ];
 
-// 共通衣装
 const commonOutfits=[
   ["ふわふわの白いワンピース","a fluffy white dress"],
   ["白ニットとグレーのパンツ","a white knitted sweater and gray pants"],
@@ -280,7 +312,6 @@ const commonOutfits=[
   ["エプロン姿","a cute apron over a casual outfit"]
 ];
 
-// 季節別衣装
 const seasonalOutfits={
   spring:[
     ["花柄ワンピース","a delicate floral dress"],
@@ -321,70 +352,72 @@ const seasonalOutfits={
   ]
 };
 
-// 個性的なシーン案
 const creativeIdeas={
   spring:[
+    ["巨大な桜の時計塔","repairing a gigantic clock tower covered in cherry blossoms","a vast spring garden with drifting petals","carefully adjusting the enormous clock hands","a serious and focused expression"],
+    ["花びらの滝","watching a spectacular waterfall made of flower petals","a fantasy garden with a cascading river of petals","reaching out toward the falling petals","a delighted smile"],
+    ["空中チューリップ庭園","exploring a floating garden filled with giant tulips","a dreamy garden drifting above the clouds","walking carefully along a narrow garden bridge","a curious expression with wide eyes"],
+    ["春の気球旅行","traveling in a hot air balloon above endless flower fields","a colorful spring landscape seen from the sky","looking down over the edge of the basket","a cheerful smile"],
+    ["花の迷路","exploring an enormous maze made of blooming flowers","a whimsical flower maze with towering petals","peeking around a giant flower","a curious expression with wide eyes"],
     ["桜の雲を集める","collecting fluffy cherry blossom clouds","a magical sky above a spring garden","reaching out to catch a floating blossom","a delighted smile"],
-    ["巨大な花時計の修理","repairing a gigantic flower-shaped clock","a beautiful botanical garden","carefully adjusting the clock hands","a serious and focused expression"],
     ["花びらの迷路","exploring a giant maze made of colorful flower petals","a magical spring garden","looking around curiously","a curious expression with wide eyes"],
     ["空飛ぶ花の研究","observing mysterious floating flowers","a whimsical spring laboratory","examining a glowing flower","a fascinated expression"],
     ["巨大な桜の盆栽","carefully decorating an enormous cherry blossom bonsai tree","a peaceful Japanese garden","placing a tiny ornament on a branch","a thoughtful expression"]
   ],
   summer:[
+    ["雲の上の遊園地","exploring an amusement park floating above the clouds","a dreamy amusement park in the sky","reaching toward a floating carousel","a cheerful smile"],
+    ["海底の宝物庫","discovering a hidden treasure room beneath the ocean","an underwater palace filled with glowing treasures","carefully opening an ancient treasure chest","a surprised expression"],
+    ["巨大なラムネ工場","exploring a gigantic colorful ramune soda factory","a whimsical factory filled with giant glass bottles","inspecting an enormous marble inside a bottle","a curious expression with wide eyes"],
+    ["星空の水族館","watching glowing sea creatures in an aquarium beneath the stars","a magical aquarium with a transparent ceiling","pointing toward a glowing jellyfish","a fascinated expression"],
+    ["虹色の風鈴祭り","hanging enormous colorful wind chimes","a festival street filled with giant rainbow wind chimes","carefully hanging a wind chime with both hands","a gentle smile"],
     ["空中花火の工房","preparing enormous fireworks floating in the sky","a magical summer fireworks workshop","carefully arranging colorful fireworks","a serious and focused expression"],
     ["雲の上のかき氷屋","serving shaved ice at a tiny shop above the clouds","a dreamy floating summer cafe","holding a colorful shaved ice","a cheerful smile"],
     ["巨大な貝殻の秘密基地","exploring a secret hideout inside a giant seashell","a beautiful tropical beach","peeking inside the shell","a curious expression with wide eyes"],
-    ["光る海の研究","observing glowing creatures in the ocean at night","a magical underwater research room","looking through a glass window","a fascinated expression"],
-    ["虹色の風鈴作り","crafting colorful wind chimes","a cozy summer craft workshop","carefully hanging a handmade wind chime","a gentle smile"]
+    ["光る海の研究","observing glowing creatures in the ocean at night","a magical underwater research room","looking through a glass window","a fascinated expression"]
   ],
   autumn:[
+    ["紅葉の空中列車","riding a train through a sky filled with enormous autumn leaves","a whimsical train floating above a colorful forest","looking out of a large train window","a delighted smile"],
+    ["巨大な本の迷宮","exploring a maze made of gigantic books","a mysterious library with towering bookshelves","reaching for a huge book","a curious expression with wide eyes"],
+    ["お菓子の城","decorating a magnificent castle made entirely of sweets","a fantasy candy kingdom in warm autumn colors","placing a candy decoration on a tower","a cheerful smile"],
+    ["魔法の収穫祭","preparing decorations for a magical harvest festival","a fantasy village surrounded by golden fields","carrying a basket overflowing with glowing fruits","a gentle smile"],
+    ["どんぐりの小さな町","discovering a tiny village built from acorns and fallen leaves","a miniature autumn village beneath a giant tree","kneeling to look at tiny houses","a fascinated expression"],
     ["巨大な落ち葉の図書館","exploring a library made of enormous autumn leaves","a magical autumn library","reaching for a floating book","a curious expression with wide eyes"],
-    ["お菓子のハロウィン城","decorating a castle made entirely of sweets","a whimsical Halloween candy kingdom","placing a tiny candy decoration","a cheerful smile"],
     ["月の上のお月見","enjoying a moon viewing picnic on a giant moon","a dreamy moonlit fantasy world","holding a small plate of sweets","a gentle smile"],
     ["空飛ぶ紅葉の船","sailing on a boat made of giant autumn leaves","a magical autumn sky","holding the steering wheel","a delighted expression"],
     ["巨大なかぼちゃの工房","carving an enormous pumpkin lantern","a cozy autumn workshop","carefully carving a pumpkin","a serious and focused expression"]
   ],
   winter:[
+    ["氷の宮殿","exploring a magnificent palace made of sparkling ice","a grand frozen palace illuminated by soft blue light","touching a delicate ice pillar","a fascinated expression"],
+    ["雪の結晶研究所","studying enormous magical snow crystals","a beautiful frozen laboratory","observing a crystal through a magnifying glass","a serious and focused expression"],
+    ["星空のクリスマス工房","preparing presents in a workshop beneath the stars","a cozy workshop floating in a starry winter sky","wrapping a beautifully decorated gift","a cheerful smile"],
+    ["巨大な雪のドーム","exploring a gigantic transparent dome filled with falling snow","a vast glass dome with a miniature snowy village inside","looking up at snowflakes falling overhead","a surprised expression"],
+    ["雪雲の上の街","visiting a town built on soft snowy clouds","a dreamy village floating above a sea of clouds","walking along a fluffy cloud bridge","a gentle smile"],
     ["巨大な星空のオルゴール","adjusting a gigantic magical music box under a starry sky","a dreamy winter observatory","carefully adjusting the tiny gears","a curious and focused expression"],
     ["氷の楽器工房","carefully crafting a transparent ice instrument","a sparkling ice workshop","working carefully with both hands","a serious and focused expression"],
     ["雲の上の郵便屋さん","delivering tiny letters to houses made of snow clouds","a whimsical snowy village above the clouds","holding a bundle of letters","a cheerful smile"],
-    ["巨大な時計の内部","exploring the inside of a gigantic antique clock","a mysterious clockwork tower","examining the enormous gears","a thoughtful expression"],
-    ["雪の結晶の研究室","studying enormous magical snow crystals","a beautiful frozen laboratory","observing a crystal through a magnifying glass","a fascinated expression"]
+    ["巨大な時計の内部","exploring the inside of a gigantic antique clock","a mysterious clockwork tower","examining the enormous gears","a thoughtful expression"]
   ]
 };
 
-// ランダム生成用の選択肢
+const allSeasonIdeas=[
+  ["巨大なぬいぐるみ工房","making an enormous fluffy plush toy","a cozy workshop filled with giant plush toys","carefully sewing a tiny button onto the plush toy","a cheerful smile"],
+  ["ガラス細工のアトリエ","crafting a delicate piece of colorful glass art","a bright glassmaking studio filled with sparkling creations","carefully shaping a glowing glass ornament","a serious and focused expression"],
+  ["秘密基地作り","building a cozy secret hideout","a charming secret room hidden behind a bookshelf","arranging soft cushions and tiny decorations","a thoughtful expression"],
+  ["ミニチュアの街","exploring a miniature town filled with tiny houses","a detailed miniature town displayed on a giant table","looking closely at the tiny streets","a fascinated expression"],
+  ["空中庭園","wandering through a beautiful garden floating in the sky","a breathtaking sky garden with floating walkways","reaching toward a drifting flower","a delighted smile"],
+  ["空に届く巨大な本棚","organizing books on an unbelievably tall bookshelf","a grand library with a bookshelf reaching toward the ceiling","climbing a rolling ladder while holding a book","a focused expression"],
+  ["魔法の地図作り","drawing a map of a mysterious fantasy world","a cozy mapmaking room filled with glowing maps","drawing carefully with a feather pen","a thoughtful expression"],
+  ["光る鉱石集め","collecting glowing crystals in a hidden cave","a mysterious crystal cave illuminated by colorful minerals","holding a sparkling crystal with both hands","a fascinated expression"]
+];
+
 const choices={
   place:["a cozy cafe","a beautiful flower garden","a charming bookstore","a magical fantasy library","a peaceful seaside","a beautiful greenhouse","a colorful amusement park"],
   pose:["carefully arranging objects","looking up curiously","holding a beautiful object with both hands","reaching out excitedly","working carefully with both hands","sitting comfortably"],
   expression:["a cheerful smile","a thoughtful expression","a serious and focused expression","a curious expression with wide eyes","a gentle smile","a surprised expression"],
   angle:["front view","high angle view","low angle view","three-quarter view"],
   composition:["full body shot","upper body shot","wide environmental shot"],
-  accessory:[
-    "white ribbon hair accessory",
-    "blue ribbon hair accessory",
-    "flower hair ornament",
-    "pearl hairpins",
-    "small crown",
-    "lace headpiece",
-    "fluffy scrunchie",
-    "star-shaped hair accessory",
-    "cute headband"
-  ],
-  prop:[
-    "holding a cute plush toy",
-    "holding a beautiful bouquet",
-    "holding an open book",
-    "holding handmade sweets",
-    "holding a cute mug",
-    "holding a large gift box",
-    "holding a transparent umbrella",
-    "holding a camera",
-    "holding colorful balloons",
-    "holding a picnic basket",
-    "carrying a cute handbag",
-    "holding a magical lantern"
-  ]
+  accessory:["white ribbon hair accessory","blue ribbon hair accessory","flower hair ornament","pearl hairpins","small crown","lace headpiece","fluffy scrunchie","star-shaped hair accessory","cute headband"],
+  prop:["holding a cute plush toy","holding a beautiful bouquet","holding an open book","holding handmade sweets","holding a cute mug","holding a large gift box","holding a transparent umbrella","holding a camera","holding colorful balloons","holding a picnic basket","carrying a cute handbag","holding a magical lantern"]
 };
 
 function updateScenes(){
@@ -393,19 +426,17 @@ function updateScenes(){
   const oldValue=select.value;
   select.innerHTML='<option value="">おまかせ</option>';
 
-  commonScenes.forEach(addSceneOption);
+  const common=document.createElement("optgroup");
+  common.label="🌈 季節共通・日常や幻想的なシーン";
+  commonScenes.forEach(item=>addSceneOption(item,common));
+  select.appendChild(common);
 
   const seasons=season?[season]:["spring","summer","autumn","winter"];
 
   seasons.forEach(s=>{
     const group=document.createElement("optgroup");
     group.label={spring:"🌸 春のイベント",summer:"🌻 夏のイベント",autumn:"🍁 秋のイベント",winter:"❄️ 冬のイベント"}[s];
-    seasonalScenes[s].forEach(item=>{
-      const option=document.createElement("option");
-      option.value=item[1];
-      option.textContent=item[0];
-      group.appendChild(option);
-    });
+    seasonalScenes[s].forEach(item=>addSceneOption(item,group));
     select.appendChild(group);
   });
 
@@ -435,11 +466,11 @@ function updateOutfits(){
   if([...select.options].some(o=>o.value===oldValue))select.value=oldValue;
 }
 
-function addSceneOption(item){
+function addSceneOption(item,group){
   const option=document.createElement("option");
   option.value=item[1];
   option.textContent=item[0];
-  $("scene").appendChild(option);
+  group.appendChild(option);
 }
 
 function addOutfitOption(group,item){
@@ -553,7 +584,7 @@ function randomGenerate(){
 
 function suggestScene(){
   const season=$("season").value;
-  const pool=season?creativeIdeas[season]:Object.values(creativeIdeas).flat();
+  const pool=season?[...creativeIdeas[season],...allSeasonIdeas]:[...Object.values(creativeIdeas).flat(),...allSeasonIdeas];
 
   currentIdea=pick(pool);
 
@@ -571,6 +602,7 @@ function applyIdea(){
   data.pose=currentIdea[3];
   data.expression=currentIdea[4];
 
+  $("scene").value="";
   showPrompt(makePrompt(data));
   $("resultSection").scrollIntoView({behavior:"smooth"});
 }
