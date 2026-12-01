@@ -6,290 +6,176 @@
 <title>碧葉 Prompt Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:sans-serif;
-  color:#40516d;
-  background:linear-gradient(145deg,#edf4ff,#f8f7ff,#fff);
-  min-height:100vh;
-}
-header{
-  padding:25px 16px;
-  text-align:center;
-  background:linear-gradient(120deg,#dceaff,#eeeaff);
-}
+body{margin:0;font-family:sans-serif;color:#40516d;background:linear-gradient(145deg,#edf4ff,#f8f7ff,#fff);min-height:100vh}
+header{padding:25px 16px;text-align:center;background:linear-gradient(120deg,#dceaff,#eeeaff)}
 header h1{margin:0;color:#5278bd;font-size:25px}
 header p{font-size:11px;letter-spacing:2px;color:#8194b7}
-.back{
-  display:inline-block;
-  margin-top:12px;
-  color:#607da9;
-  font-size:13px;
-  text-decoration:none;
-}
+.back{display:inline-block;margin-top:12px;color:#607da9;font-size:13px;text-decoration:none}
 .container{max-width:650px;margin:auto;padding:16px}
-.section{
-  background:white;
-  border-radius:17px;
-  padding:17px;
-  margin-bottom:15px;
-  box-shadow:0 4px 16px #829bc51a;
-}
+.section{background:white;border-radius:17px;padding:17px;margin-bottom:15px;box-shadow:0 4px 16px #829bc51a}
 h2{font-size:17px;margin:0 0 15px;color:#5475ae}
-label{
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin:13px 0 6px;
-}
-select,input,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid #dce5f3;
-  border-radius:10px;
-  background:#fbfcff;
-  color:#40516d;
-  font-size:14px;
-}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}
+select,input,textarea{width:100%;padding:12px;border:1px solid #dce5f3;border-radius:10px;background:#fbfcff;color:#40516d;font-size:14px}
 textarea{resize:vertical;min-height:65px}
-button{
-  border:0;
-  border-radius:11px;
-  padding:12px;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-}
-.primary{
-  width:100%;
-  background:#6689cb;
-  color:white;
-  margin-top:15px;
-}
-.sub-buttons{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-.secondary{
-  background:#eaf1ff;
-  color:#5475ae;
-  width:100%;
-}
-.suggest{
-  background:#f4edff;
-  color:#8a70b7;
-  width:100%;
-  margin-top:10px;
-}
-.output{
-  background:#f6f8fd;
-  border:1px solid #e3eafa;
-  padding:13px;
-  border-radius:10px;
-  font-size:13px;
-  line-height:1.8;
-  overflow-wrap:anywhere;
-  min-height:65px;
-}
-.result-actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:10px;
-}
-.favorite{
-  background:#fff0f4;
-  color:#c16e91;
-}
+button{border:0;border-radius:11px;padding:12px;font-size:14px;font-weight:bold;cursor:pointer}
+.primary{width:100%;background:#6689cb;color:white;margin-top:15px}
+.secondary{background:#eaf1ff;color:#5475ae;width:100%}
+.suggest{background:#f4edff;color:#8a70b7;width:100%;margin-top:10px}
+.output{background:#f6f8fd;border:1px solid #e3eafa;padding:13px;border-radius:10px;font-size:13px;line-height:1.8;overflow-wrap:anywhere;min-height:65px}
+.result-actions,.item-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.favorite{background:#fff0f4;color:#c16e91}
 .copy{background:#6689cb;color:white}
-.item{
-  padding:12px;
-  border:1px solid #e5eaf4;
-  border-radius:11px;
-  margin-top:10px;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-.item-actions{
-  display:flex;
-  gap:7px;
-  margin-top:9px;
-}
-.item-actions button{flex:1;font-size:12px;padding:9px}
+.item{padding:12px;border:1px solid #e5eaf4;border-radius:11px;margin-top:10px;font-size:13px;overflow-wrap:anywhere}
+.item-actions button{font-size:12px;padding:9px}
 .small{background:#edf2fc;color:#5876aa}
 .delete{background:#fff0f0;color:#c47777}
 .empty{font-size:13px;color:#9aa5b8;text-align:center;padding:15px}
-.tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-bottom:15px;
-}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}
 .tabs button{background:white;color:#6980a8}
 .tabs button.active{background:#6689cb;color:white}
-.idea{
-  background:#f5f0ff;
-  border-radius:11px;
-  padding:13px;
-  margin-top:10px;
-  font-size:13px;
-  line-height:1.7;
-}
+.idea{background:#f5f0ff;border-radius:11px;padding:13px;margin-top:10px;font-size:13px;line-height:1.7}
+.notice{font-size:11px;color:#9ba7b8;margin-top:6px}
 footer{text-align:center;padding:25px;color:#9aa8be;font-size:11px}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>💙 碧葉 Prompt Studio</h1>
-  <p>MIRUHA ORIGINAL CHARACTER GENERATOR</p>
-  <a class="back" href="../index.html">← AI Prompt Studio に戻る</a>
+<h1>💙 碧葉 Prompt Studio</h1>
+<p>MIRUHA ORIGINAL CHARACTER GENERATOR</p>
+<a class="back" href="../index.html">← AI Prompt Studio に戻る</a>
 </header>
 
 <main class="container">
 
-  <div class="section">
-    <h2>✨ プロンプトを作成</h2>
+<div class="section">
+<h2>✨ プロンプトを作成</h2>
 
-    <label>季節</label>
-    <select id="season">
-      <option value="">指定なし</option>
-      <option value="spring">春</option>
-      <option value="summer">夏</option>
-      <option value="autumn">秋</option>
-      <option value="winter">冬</option>
-    </select>
+<label>季節</label>
+<select id="season" onchange="updateScenes()">
+<option value="">指定なし</option>
+<option value="spring">春</option>
+<option value="summer">夏</option>
+<option value="autumn">秋</option>
+<option value="winter">冬</option>
+</select>
 
-    <label>場所・背景</label>
-    <select id="place">
-      <option value="">おまかせ</option>
-      <option value="a cozy and beautiful bedroom">自宅・寝室</option>
-      <option value="a stylish cafe">カフェ</option>
-      <option value="a beautiful flower garden">花畑</option>
-      <option value="a peaceful Japanese town">街並み</option>
-      <option value="a beautiful seaside">海辺</option>
-      <option value="a magical fantasy world">幻想世界</option>
-      <option value="a warm and cozy living room">リビング</option>
-      <option value="a charming traditional Japanese house">和風の家</option>
-      <option value="a beautiful snowy landscape">雪景色</option>
-      <option value="a colorful amusement park">遊園地</option>
-    </select>
+<label>場所・背景</label>
+<select id="place">
+<option value="">おまかせ</option>
+<option value="a cozy and beautiful bedroom">自宅・寝室</option>
+<option value="a stylish cafe">カフェ</option>
+<option value="a beautiful flower garden">花畑</option>
+<option value="a peaceful Japanese town">街並み</option>
+<option value="a beautiful seaside">海辺</option>
+<option value="a magical fantasy world">幻想世界</option>
+<option value="a warm and cozy living room">リビング</option>
+<option value="a charming traditional Japanese house">和風の家</option>
+<option value="a beautiful snowy landscape">雪景色</option>
+<option value="a colorful amusement park">遊園地</option>
+</select>
 
-    <label>シチュエーション</label>
-    <select id="scene">
-      <option value="">おまかせ</option>
-      <option value="enjoying a delicious meal">食事を楽しむ</option>
-      <option value="baking homemade sweets">お菓子作り</option>
-      <option value="decorating a Christmas tree">クリスマスの飾り付け</option>
-      <option value="reading an interesting book">読書</option>
-      <option value="working on a creative DIY project">DIY</option>
-      <option value="enjoying a relaxing shopping trip">買い物</option>
-      <option value="taking care of beautiful flowers">花のお世話</option>
-      <option value="exploring a mysterious place">探検</option>
-      <option value="watching the beautiful night sky">星空観察</option>
-      <option value="preparing a surprise gift">プレゼントの準備</option>
-    </select>
+<label>シチュエーション</label>
+<select id="scene">
+<option value="">おまかせ</option>
+</select>
+<div class="notice">※季節を変更すると、対応するイベントも自動で切り替わります。</div>
 
-    <label>衣装</label>
-    <select id="outfit">
-      <option value="">おまかせ</option>
-      <option value="a fluffy white dress">ふわふわの白いワンピース</option>
-      <option value="a white knitted sweater and gray pants">白ニットとグレーのパンツ</option>
-      <option value="a cute casual outfit">可愛いカジュアル服</option>
-      <option value="an elegant white blouse and long skirt">清楚なブラウスとロングスカート</option>
-      <option value="a cozy winter outfit">冬の暖かい服</option>
-      <option value="a cute pastel-colored dress">パステルカラーのワンピース</option>
-      <option value="a traditional Japanese kimono">着物</option>
-      <option value="a cute apron over a casual outfit">エプロン姿</option>
-    </select>
+<label>衣装</label>
+<select id="outfit">
+<option value="">おまかせ</option>
+<option value="a fluffy white dress">ふわふわの白いワンピース</option>
+<option value="a white knitted sweater and gray pants">白ニットとグレーのパンツ</option>
+<option value="a cute casual outfit">可愛いカジュアル服</option>
+<option value="an elegant white blouse and long skirt">清楚なブラウスとロングスカート</option>
+<option value="a cozy winter outfit">冬の暖かい服</option>
+<option value="a cute pastel-colored dress">パステルカラーのワンピース</option>
+<option value="a traditional Japanese kimono">着物</option>
+<option value="a cute apron over a casual outfit">エプロン姿</option>
+</select>
 
-    <label>ポーズ・動作</label>
-    <select id="pose">
-      <option value="">おまかせ</option>
-      <option value="standing gracefully">立っている</option>
-      <option value="sitting comfortably">座っている</option>
-      <option value="looking up curiously">興味深そうに見上げる</option>
-      <option value="carefully arranging objects">丁寧に並べている</option>
-      <option value="holding something with both hands">両手で何かを持つ</option>
-      <option value="reaching out with one hand">片手を伸ばす</option>
-      <option value="working carefully with both hands">両手で作業する</option>
-      <option value="turning around gently">振り返る</option>
-    </select>
+<label>ポーズ・動作</label>
+<select id="pose">
+<option value="">おまかせ</option>
+<option value="standing gracefully">立っている</option>
+<option value="sitting comfortably">座っている</option>
+<option value="looking up curiously">興味深そうに見上げる</option>
+<option value="carefully arranging objects">丁寧に並べている</option>
+<option value="holding something with both hands">両手で何かを持つ</option>
+<option value="reaching out with one hand">片手を伸ばす</option>
+<option value="working carefully with both hands">両手で作業する</option>
+<option value="turning around gently">振り返る</option>
+</select>
 
-    <label>表情</label>
-    <select id="expression">
-      <option value="">おまかせ</option>
-      <option value="a cheerful smile">嬉しそうな笑顔</option>
-      <option value="a gentle smile">優しい微笑み</option>
-      <option value="a serious and focused expression">真剣な表情</option>
-      <option value="a curious expression with wide eyes">目を丸くした好奇心いっぱいの表情</option>
-      <option value="a slightly embarrassed expression">照れた表情</option>
-      <option value="a surprised expression">驚いた表情</option>
-      <option value="a thoughtful expression">考え込む表情</option>
-    </select>
+<label>表情</label>
+<select id="expression">
+<option value="">おまかせ</option>
+<option value="a cheerful smile">嬉しそうな笑顔</option>
+<option value="a gentle smile">優しい微笑み</option>
+<option value="a serious and focused expression">真剣な表情</option>
+<option value="a curious expression with wide eyes">目を丸くした好奇心いっぱいの表情</option>
+<option value="a slightly embarrassed expression">照れた表情</option>
+<option value="a surprised expression">驚いた表情</option>
+<option value="a thoughtful expression">考え込む表情</option>
+</select>
 
-    <label>カメラアングル</label>
-    <select id="angle">
-      <option value="">おまかせ</option>
-      <option value="front view">正面</option>
-      <option value="high angle view">ハイアングル</option>
-      <option value="low angle view">ローアングル</option>
-      <option value="bird's eye view">真上からの俯瞰</option>
-      <option value="side view">横から</option>
-      <option value="three-quarter view">斜め前から</option>
-    </select>
+<label>カメラアングル</label>
+<select id="angle">
+<option value="">おまかせ</option>
+<option value="front view">正面</option>
+<option value="high angle view">ハイアングル</option>
+<option value="low angle view">ローアングル</option>
+<option value="bird's eye view">真上からの俯瞰</option>
+<option value="side view">横から</option>
+<option value="three-quarter view">斜め前から</option>
+</select>
 
-    <label>構図</label>
-    <select id="composition">
-      <option value="">おまかせ</option>
-      <option value="full body shot">全身</option>
-      <option value="upper body shot">上半身</option>
-      <option value="close-up portrait">顔のアップ</option>
-      <option value="wide environmental shot">背景を広く見せる遠景</option>
-    </select>
+<label>構図</label>
+<select id="composition">
+<option value="">おまかせ</option>
+<option value="full body shot">全身</option>
+<option value="upper body shot">上半身</option>
+<option value="close-up portrait">顔のアップ</option>
+<option value="wide environmental shot">背景を広く見せる遠景</option>
+</select>
 
-    <label>自由に追加したい内容</label>
-    <textarea id="custom" placeholder="例：巨大なクリスマスツリー、たくさんのプレゼント"></textarea>
+<label>自由に追加したい内容</label>
+<textarea id="custom" placeholder="例：巨大な桜の木、たくさんの花びら"></textarea>
 
-    <button class="primary" onclick="generate()">✨ プロンプトを生成</button>
-  </div>
+<button class="primary" onclick="generate()">✨ プロンプトを生成</button>
+</div>
 
-  <div class="section">
-    <h2>🎲 ランダム生成</h2>
-    <p style="font-size:13px;color:#8794aa">
-      条件をランダムに組み合わせて、新しい碧葉のイラストを考えます。
-    </p>
-    <button class="primary" onclick="randomGenerate()">🎲 ランダム生成する</button>
-  </div>
+<div class="section">
+<h2>🎲 ランダム生成</h2>
+<p style="font-size:13px;color:#8794aa">季節に合わせて衣装やイベントなどをランダムに組み合わせます。</p>
+<button class="primary" onclick="randomGenerate()">🎲 ランダム生成する</button>
+</div>
 
-  <div class="section">
-    <h2>💡 個性的なシーン提案</h2>
-    <p style="font-size:13px;color:#8794aa">
-      いつもとは少し違う、珍しいシチュエーションを提案します。
-    </p>
-    <button class="suggest" onclick="suggestScene()">💡 新しいアイデアを提案</button>
-    <div id="idea" class="idea" style="display:none"></div>
-    <button id="useIdea" class="secondary" style="display:none;margin-top:10px" onclick="applyIdea()">このアイデアを使う</button>
-  </div>
+<div class="section">
+<h2>💡 個性的なシーン提案</h2>
+<p style="font-size:13px;color:#8794aa">季節に合った、少し珍しいシチュエーションを提案します。</p>
+<button class="suggest" onclick="suggestScene()">💡 新しいアイデアを提案</button>
+<div id="idea" class="idea" style="display:none"></div>
+<button id="useIdea" class="secondary" style="display:none;margin-top:10px" onclick="applyIdea()">このアイデアを使う</button>
+</div>
 
-  <div class="section" id="resultSection">
-    <h2>📝 生成されたプロンプト</h2>
-    <div class="output" id="output">ここに英語のプロンプトが表示されます。</div>
-    <div class="result-actions">
-      <button class="copy" onclick="copyPrompt()">📋 コピー</button>
-      <button class="favorite" onclick="saveFavorite()">♡ お気に入り</button>
-    </div>
-  </div>
+<div class="section" id="resultSection">
+<h2>📝 生成されたプロンプト</h2>
+<div class="output" id="output">ここに英語のプロンプトが表示されます。</div>
+<div class="result-actions">
+<button class="copy" onclick="copyPrompt()">📋 コピー</button>
+<button class="favorite" onclick="saveFavorite()">♡ お気に入り</button>
+</div>
+</div>
 
-  <div class="section">
-    <h2>📚 保存データ</h2>
-    <div class="tabs">
-      <button id="favTab" class="active" onclick="showTab('favorites')">♡ お気に入り</button>
-      <button id="historyTab" onclick="showTab('history')">◷ 生成履歴</button>
-    </div>
-    <div id="savedList"></div>
-  </div>
+<div class="section">
+<h2>📚 保存データ</h2>
+<div class="tabs">
+<button id="favTab" class="active" onclick="showTab('favorites')">♡ お気に入り</button>
+<button id="historyTab" onclick="showTab('history')">◷ 生成履歴</button>
+</div>
+<div id="savedList"></div>
+</div>
 
 </main>
 
@@ -303,29 +189,106 @@ let currentIdea = null;
 let currentTab = "favorites";
 
 const STORAGE = {
-  favorites: "aiprompt_miruha_favorites",
-  history: "aiprompt_miruha_history"
+  favorites:"aiprompt_miruha_favorites",
+  history:"aiprompt_miruha_history"
+};
+
+// 季節ごとのイベント
+const seasonalScenes = {
+  spring:[
+    ["お花見","enjoying a cherry blossom viewing picnic"],
+    ["桜並木の散歩","walking along a beautiful cherry blossom avenue"],
+    ["入学式","celebrating a new school year at an entrance ceremony"],
+    ["卒業式","attending a graduation ceremony"],
+    ["春のピクニック","enjoying a picnic in a colorful spring meadow"],
+    ["イースター","decorating colorful Easter eggs"],
+    ["春の花祭り","visiting a beautiful spring flower festival"],
+    ["チューリップ畑","exploring a vast tulip garden"]
+  ],
+  summer:[
+    ["夏祭り","enjoying a traditional Japanese summer festival"],
+    ["花火大会","watching a spectacular summer fireworks display"],
+    ["七夕","writing wishes on colorful Tanabata paper strips"],
+    ["海水浴","enjoying a summer day at the beach"],
+    ["夏休み","enjoying a relaxing summer vacation"],
+    ["かき氷","eating delicious shaved ice"],
+    ["ひまわり畑","exploring a vast sunflower field"],
+    ["キャンプ","enjoying a summer camping trip"]
+  ],
+  autumn:[
+    ["紅葉狩り","admiring beautiful autumn leaves"],
+    ["ハロウィン","decorating a room for Halloween"],
+    ["お月見","enjoying a traditional moon viewing evening"],
+    ["文化祭","preparing decorations for a school festival"],
+    ["収穫祭","celebrating a colorful autumn harvest festival"],
+    ["焼き芋","roasting sweet potatoes outdoors"],
+    ["秋のピクニック","enjoying an autumn picnic"],
+    ["ハロウィンのお菓子作り","making cute Halloween sweets"]
+  ],
+  winter:[
+    ["クリスマス","decorating a beautiful Christmas tree"],
+    ["クリスマスプレゼント","arranging Christmas presents under a tree"],
+    ["お正月","celebrating the Japanese New Year"],
+    ["初詣","visiting a shrine for the New Year"],
+    ["雪遊び","playing happily in the snow"],
+    ["雪だるま作り","building a cute snowman"],
+    ["バレンタイン","making handmade Valentine's Day chocolates"],
+    ["イルミネーション","admiring beautiful winter illuminations"]
+  ]
+};
+
+// 季節に関係しない日常シーン
+const commonScenes = [
+  ["お菓子作り","baking homemade sweets"],
+  ["読書","reading an interesting book"],
+  ["DIY","working on a creative DIY project"],
+  ["買い物","enjoying a relaxing shopping trip"],
+  ["花のお世話","taking care of beautiful flowers"],
+  ["探検","exploring a mysterious place"],
+  ["星空観察","watching the beautiful night sky"],
+  ["プレゼントの準備","preparing a surprise gift"]
+];
+
+// 個性的なシーン
+const creativeIdeas = {
+  spring:[
+    ["桜の雲を集める","collecting fluffy cherry blossom clouds","a magical sky above a spring garden","reaching out to catch a floating blossom","a delighted smile"],
+    ["巨大な花時計の修理","repairing a gigantic flower-shaped clock","a beautiful botanical garden","carefully adjusting the clock hands","a serious and focused expression"],
+    ["花びらの迷路","exploring a giant maze made of colorful flower petals","a magical spring garden","looking around curiously","a curious expression with wide eyes"],
+    ["空飛ぶ花の研究","observing mysterious floating flowers","a whimsical spring laboratory","examining a glowing flower","a fascinated expression"],
+    ["巨大な桜の盆栽","carefully decorating an enormous cherry blossom bonsai tree","a peaceful Japanese garden","placing a tiny ornament on a branch","a thoughtful expression"]
+  ],
+  summer:[
+    ["空中花火の工房","preparing enormous fireworks floating in the sky","a magical summer fireworks workshop","carefully arranging colorful fireworks","a serious and focused expression"],
+    ["雲の上のかき氷屋","serving shaved ice at a tiny shop above the clouds","a dreamy floating summer cafe","holding a colorful shaved ice","a cheerful smile"],
+    ["巨大な貝殻の秘密基地","exploring a secret hideout inside a giant seashell","a beautiful tropical beach","peeking inside the shell","a curious expression with wide eyes"],
+    ["光る海の研究","observing glowing creatures in the ocean at night","a magical underwater research room","looking through a glass window","a fascinated expression"],
+    ["虹色の風鈴作り","crafting colorful wind chimes","a cozy summer craft workshop","carefully hanging a handmade wind chime","a gentle smile"]
+  ],
+  autumn:[
+    ["巨大な落ち葉の図書館","exploring a library made of enormous autumn leaves","a magical autumn library","reaching for a floating book","a curious expression with wide eyes"],
+    ["お菓子のハロウィン城","decorating a castle made entirely of sweets","a whimsical Halloween candy kingdom","placing a tiny candy decoration","a cheerful smile"],
+    ["月の上のお月見","enjoying a moon viewing picnic on a giant moon","a dreamy moonlit fantasy world","holding a small plate of sweets","a gentle smile"],
+    ["空飛ぶ紅葉の船","sailing on a boat made of giant autumn leaves","a magical autumn sky","holding the steering wheel","a delighted expression"],
+    ["巨大なかぼちゃの工房","carving an enormous pumpkin lantern","a cozy autumn workshop","carefully carving a pumpkin","a serious and focused expression"]
+  ],
+  winter:[
+    ["巨大な星空のオルゴール","adjusting a gigantic magical music box under a starry sky","a dreamy winter observatory","carefully adjusting the tiny gears","a curious and focused expression"],
+    ["氷の楽器工房","carefully crafting a transparent ice instrument","a sparkling ice workshop","working carefully with both hands","a serious and focused expression"],
+    ["雲の上の郵便屋さん","delivering tiny letters to houses made of snow clouds","a whimsical snowy village above the clouds","holding a bundle of letters","a cheerful smile"],
+    ["巨大な時計の内部","exploring the inside of a gigantic antique clock","a mysterious clockwork tower","examining the enormous gears","a thoughtful expression"],
+    ["雪の結晶の研究室","studying enormous magical snow crystals","a beautiful frozen laboratory","observing a crystal through a magnifying glass","a fascinated expression"]
+  ]
 };
 
 const choices = {
-  season: ["spring scenery","summer scenery","autumn scenery","winter scenery"],
-  place: [
+  place:[
     "a cozy cafe","a beautiful flower garden",
     "a charming bookstore","a magical fantasy library",
-    "a peaceful seaside","a snowy mountain village",
-    "a beautiful greenhouse","a colorful amusement park"
+    "a peaceful seaside","a beautiful greenhouse",
+    "a colorful amusement park"
   ],
-  scene: [
-    "making beautiful handmade accessories",
-    "carefully decorating a giant birthday cake",
-    "collecting glowing stars in a magical room",
-    "exploring a mysterious clock tower",
-    "arranging hundreds of colorful flowers",
-    "painting a giant canvas outdoors",
-    "discovering a tiny hidden garden",
-    "preparing a surprise party"
-  ],
-  outfit: [
+  outfit:[
     "a fluffy white dress",
     "a white knitted sweater and gray pants",
     "an elegant white blouse and long skirt",
@@ -333,7 +296,7 @@ const choices = {
     "a cozy winter outfit",
     "a cute casual outfit"
   ],
-  pose: [
+  pose:[
     "carefully arranging objects",
     "looking up curiously",
     "holding a beautiful object with both hands",
@@ -341,103 +304,74 @@ const choices = {
     "working carefully with both hands",
     "sitting comfortably"
   ],
-  expression: [
+  expression:[
     "a cheerful smile","a thoughtful expression",
     "a serious and focused expression",
     "a curious expression with wide eyes",
     "a gentle smile","a surprised expression"
   ],
-  angle: ["front view","high angle view","low angle view","three-quarter view"],
-  composition: ["full body shot","upper body shot","wide environmental shot"]
+  angle:["front view","high angle view","low angle view","three-quarter view"],
+  composition:["full body shot","upper body shot","wide environmental shot"]
 };
 
-const creativeIdeas = [
-  {
-    title:"巨大な星空のオルゴール",
-    scene:"adjusting a gigantic magical music box under a starry sky",
-    place:"a dreamy observatory filled with glowing stars",
-    pose:"carefully adjusting the tiny gears of the music box",
-    expression:"a curious and focused expression"
-  },
-  {
-    title:"空に浮かぶ花畑",
-    scene:"watering flowers in a floating garden high above the clouds",
-    place:"a magical garden floating in the sky",
-    pose:"gently watering the flowers",
-    expression:"a delighted smile"
-  },
-  {
-    title:"巨大な絵本の世界",
-    scene:"exploring a miniature town inside an enormous open picture book",
-    place:"a magical storybook world",
-    pose:"looking around in amazement",
-    expression:"a curious expression with wide eyes"
-  },
-  {
-    title:"氷の楽器工房",
-    scene:"carefully crafting a transparent ice instrument",
-    place:"a sparkling ice workshop",
-    pose:"working carefully with both hands",
-    expression:"a serious and focused expression"
-  },
-  {
-    title:"雲の上の郵便屋さん",
-    scene:"delivering tiny letters to houses made of clouds",
-    place:"a whimsical village above the clouds",
-    pose:"holding a bundle of letters",
-    expression:"a cheerful smile"
-  },
-  {
-    title:"巨大な時計の内部",
-    scene:"exploring the inside of a gigantic antique clock",
-    place:"a mysterious clockwork tower",
-    pose:"climbing a small ladder and examining the gears",
-    expression:"a thoughtful expression"
-  },
-  {
-    title:"お菓子の建築家",
-    scene:"building a miniature castle using colorful sweets",
-    place:"a charming pastel confectionery workshop",
-    pose:"carefully placing a tiny candy on the castle",
-    expression:"a cheerful smile"
-  },
-  {
-    title:"光る海底図書館",
-    scene:"searching for a mysterious book in an underwater library",
-    place:"a beautiful underwater library surrounded by glowing fish",
-    pose:"reaching for a floating book",
-    expression:"a curious expression with wide eyes"
-  },
-  {
-    title:"巨大なランタンの修理",
-    scene:"repairing an enormous glowing lantern",
-    place:"a magical night market",
-    pose:"carefully fixing the lantern",
-    expression:"a serious and focused expression"
-  },
-  {
-    title:"虹の研究室",
-    scene:"experimenting with colorful floating bubbles",
-    place:"a whimsical laboratory filled with rainbow-colored light",
-    pose:"observing a floating bubble closely",
-    expression:"a fascinated expression"
-  }
-];
+function updateScenes(){
+  const season = $("season").value;
+  const select = $("scene");
+  const oldValue = select.value;
 
-function getSaved(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch(e) {
+  select.innerHTML = '<option value="">おまかせ</option>';
+
+  commonScenes.forEach(item=>{
+    addSceneOption(item);
+  });
+
+  const seasons = season ? [season] : ["spring","summer","autumn","winter"];
+
+  seasons.forEach(s=>{
+    const group = document.createElement("optgroup");
+    group.label = {
+      spring:"🌸 春のイベント",
+      summer:"🌻 夏のイベント",
+      autumn:"🍁 秋のイベント",
+      winter:"❄️ 冬のイベント"
+    }[s];
+
+    seasonalScenes[s].forEach(item=>{
+      const option = document.createElement("option");
+      option.value = item[1];
+      option.textContent = item[0];
+      group.appendChild(option);
+    });
+
+    select.appendChild(group);
+  });
+
+  if([...select.options].some(o=>o.value===oldValue)){
+    select.value = oldValue;
+  }
+}
+
+function addSceneOption(item){
+  const option = document.createElement("option");
+  option.value = item[1];
+  option.textContent = item[0];
+  $("scene").appendChild(option);
+}
+
+function getSaved(key){
+  try{
+    return JSON.parse(localStorage.getItem(key)||"[]");
+  }catch(e){
     return [];
   }
 }
 
-function setSaved(key,data) {
+function setSaved(key,data){
   localStorage.setItem(key,JSON.stringify(data));
 }
 
-function makePrompt(data) {
-  const parts = [
+function makePrompt(data){
+  const parts=[
     "masterpiece",
     "best quality",
     "cute anime girl",
@@ -445,22 +379,29 @@ function makePrompt(data) {
     "blue eyes"
   ];
 
-  if(data.season) parts.push(data.season);
-  if(data.place) parts.push(data.place);
-  if(data.scene) parts.push(data.scene);
-  if(data.outfit) parts.push("wearing " + data.outfit);
-  if(data.pose) parts.push(data.pose);
-  if(data.expression) parts.push(data.expression);
-  if(data.angle) parts.push(data.angle);
-  if(data.composition) parts.push(data.composition);
-  if(data.custom) parts.push(data.custom);
+  if(data.season){
+    parts.push({
+      spring:"spring atmosphere",
+      summer:"summer atmosphere",
+      autumn:"autumn atmosphere",
+      winter:"winter atmosphere"
+    }[data.season]);
+  }
+
+  if(data.place)parts.push(data.place);
+  if(data.scene)parts.push(data.scene);
+  if(data.outfit)parts.push("wearing "+data.outfit);
+  if(data.pose)parts.push(data.pose);
+  if(data.expression)parts.push(data.expression);
+  if(data.angle)parts.push(data.angle);
+  if(data.composition)parts.push(data.composition);
+  if(data.custom)parts.push(data.custom);
 
   parts.push("soft and fluffy atmosphere","beautiful detailed illustration");
-
   return parts.join(", ");
 }
 
-function readForm() {
+function readForm(){
   return {
     season:$("season").value,
     place:$("place").value,
@@ -474,77 +415,101 @@ function readForm() {
   };
 }
 
-function showPrompt(prompt) {
-  currentPrompt = prompt;
-  $("output").textContent = prompt;
+function showPrompt(prompt){
+  currentPrompt=prompt;
+  $("output").textContent=prompt;
 
-  const history = getSaved(STORAGE.history);
+  const history=getSaved(STORAGE.history);
   history.unshift({
     prompt:prompt,
     date:new Date().toLocaleString("ja-JP")
   });
-  setSaved(STORAGE.history,history.slice(0,100));
 
+  setSaved(STORAGE.history,history.slice(0,100));
   showTab(currentTab);
 }
 
-function generate() {
+function generate(){
   showPrompt(makePrompt(readForm()));
   $("resultSection").scrollIntoView({behavior:"smooth"});
 }
 
-function pick(array) {
+function pick(array){
   return array[Math.floor(Math.random()*array.length)];
 }
 
-function randomGenerate() {
-  const data = {};
-  Object.keys(choices).forEach(key => {
-    data[key] = pick(choices[key]);
-  });
-  data.custom = "";
-  showPrompt(makePrompt(data));
-  $("resultSection").scrollIntoView({behavior:"smooth"});
-}
+function randomGenerate(){
+  const season=$("season").value || pick(["spring","summer","autumn","winter"]);
+  $("season").value=season;
+  updateScenes();
 
-function suggestScene() {
-  currentIdea = pick(creativeIdeas);
-  $("idea").style.display = "block";
-  $("idea").innerHTML =
-    "<strong>💡 "+currentIdea.title+"</strong><br>"+
-    currentIdea.scene+"<br><br>"+
-    "<span style='color:#8b80aa'>場所：</span>"+currentIdea.place;
-  $("useIdea").style.display = "block";
-}
+  const seasonalOptions=seasonalScenes[season];
+  const allScenes=[...commonScenes,...seasonalOptions];
 
-function applyIdea() {
-  if(!currentIdea) return;
+  const data={
+    season:season,
+    place:pick(choices.place),
+    scene:pick(allScenes)[1],
+    outfit:pick(choices.outfit),
+    pose:pick(choices.pose),
+    expression:pick(choices.expression),
+    angle:pick(choices.angle),
+    composition:pick(choices.composition),
+    custom:""
+  };
 
-  $("scene").value = currentIdea.scene;
-  $("place").value = "";
-  $("pose").value = currentIdea.pose;
-  $("expression").value = currentIdea.expression;
-
-  const data = readForm();
-  data.scene = currentIdea.scene;
-  data.place = currentIdea.place;
+  $("scene").value=data.scene;
+  $("place").value=data.place;
+  $("outfit").value=data.outfit;
+  $("pose").value=data.pose;
+  $("expression").value=data.expression;
+  $("angle").value=data.angle;
+  $("composition").value=data.composition;
 
   showPrompt(makePrompt(data));
   $("resultSection").scrollIntoView({behavior:"smooth"});
 }
 
-async function copyPrompt() {
-  if(!currentPrompt) {
+function suggestScene(){
+  const season=$("season").value;
+  const pool=season ? creativeIdeas[season] : Object.values(creativeIdeas).flat();
+
+  currentIdea=pick(pool);
+
+  $("idea").style.display="block";
+  $("idea").innerHTML=
+    "<strong>💡 "+currentIdea[0]+"</strong><br>"+
+    currentIdea[1]+"<br><br>"+
+    "<span style='color:#8b80aa'>背景：</span>"+currentIdea[2];
+
+  $("useIdea").style.display="block";
+}
+
+function applyIdea(){
+  if(!currentIdea)return;
+
+  const data=readForm();
+  data.scene=currentIdea[1];
+  data.place=currentIdea[2];
+  data.pose=currentIdea[3];
+  data.expression=currentIdea[4];
+
+  showPrompt(makePrompt(data));
+  $("resultSection").scrollIntoView({behavior:"smooth"});
+}
+
+async function copyPrompt(){
+  if(!currentPrompt){
     alert("先にプロンプトを生成してください。");
     return;
   }
 
-  try {
+  try{
     await navigator.clipboard.writeText(currentPrompt);
     alert("コピーしました！");
-  } catch(e) {
-    const area = document.createElement("textarea");
-    area.value = currentPrompt;
+  }catch(e){
+    const area=document.createElement("textarea");
+    area.value=currentPrompt;
     document.body.appendChild(area);
     area.select();
     document.execCommand("copy");
@@ -553,15 +518,15 @@ async function copyPrompt() {
   }
 }
 
-function saveFavorite() {
-  if(!currentPrompt) {
+function saveFavorite(){
+  if(!currentPrompt){
     alert("先にプロンプトを生成してください。");
     return;
   }
 
-  const favorites = getSaved(STORAGE.favorites);
+  const favorites=getSaved(STORAGE.favorites);
 
-  if(favorites.some(item => item.prompt === currentPrompt)) {
+  if(favorites.some(item=>item.prompt===currentPrompt)){
     alert("すでにお気に入りに登録されています。");
     return;
   }
@@ -576,20 +541,21 @@ function saveFavorite() {
   showTab("favorites");
 }
 
-function showTab(tab) {
-  currentTab = tab;
+function showTab(tab){
+  currentTab=tab;
+
   $("favTab").classList.toggle("active",tab==="favorites");
   $("historyTab").classList.toggle("active",tab==="history");
 
-  const key = tab==="favorites" ? STORAGE.favorites : STORAGE.history;
-  const items = getSaved(key);
+  const key=tab==="favorites"?STORAGE.favorites:STORAGE.history;
+  const items=getSaved(key);
 
-  if(items.length===0) {
+  if(items.length===0){
     $("savedList").innerHTML='<div class="empty">まだ保存されたデータはありません。</div>';
     return;
   }
 
-  $("savedList").innerHTML = items.map((item,index)=>`
+  $("savedList").innerHTML=items.map((item,index)=>`
     <div class="item">
       <div>${escapeHTML(item.prompt)}</div>
       <div style="color:#9ba7b8;font-size:10px;margin-top:7px">${escapeHTML(item.date)}</div>
@@ -602,45 +568,47 @@ function showTab(tab) {
   `).join("");
 }
 
-function escapeHTML(str) {
-  return String(str).replace(/[&<>"']/g, char => ({
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g,char=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",
     '"':"&quot;","'":"&#039;"
   })[char]);
 }
 
-function loadItem(index,tab) {
-  const key = tab==="favorites" ? STORAGE.favorites : STORAGE.history;
-  const items = getSaved(key);
-  if(items[index]) {
+function loadItem(index,tab){
+  const key=tab==="favorites"?STORAGE.favorites:STORAGE.history;
+  const items=getSaved(key);
+
+  if(items[index]){
     showPrompt(items[index].prompt);
     $("resultSection").scrollIntoView({behavior:"smooth"});
   }
 }
 
-async function copyItem(index,tab) {
-  const key = tab==="favorites" ? STORAGE.favorites : STORAGE.history;
-  const items = getSaved(key);
-  if(!items[index]) return;
+async function copyItem(index,tab){
+  const key=tab==="favorites"?STORAGE.favorites:STORAGE.history;
+  const items=getSaved(key);
+  if(!items[index])return;
 
-  try {
+  try{
     await navigator.clipboard.writeText(items[index].prompt);
     alert("コピーしました！");
-  } catch(e) {
+  }catch(e){
     alert("コピーできませんでした。");
   }
 }
 
-function deleteItem(index,tab) {
-  if(!confirm("このデータを削除しますか？")) return;
+function deleteItem(index,tab){
+  if(!confirm("このデータを削除しますか？"))return;
 
-  const key = tab==="favorites" ? STORAGE.favorites : STORAGE.history;
-  const items = getSaved(key);
+  const key=tab==="favorites"?STORAGE.favorites:STORAGE.history;
+  const items=getSaved(key);
   items.splice(index,1);
   setSaved(key,items);
   showTab(tab);
 }
 
+updateScenes();
 showTab("favorites");
 </script>
 </body>
