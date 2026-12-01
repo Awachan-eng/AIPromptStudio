@@ -1,1 +1,166 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompt Studio</title>
+  <meta name="theme-color" content="#f5f7ff">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      min-height: 100vh;
+      font-family: sans-serif;
+      background: linear-gradient(145deg, #f2f5ff, #fff5fb);
+      color: #41445a;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 10px 30px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin: 0 0 10px;
+      color: #526bba;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #8589a0;
+      letter-spacing: 1px;
+    }
+
+    .intro {
+      text-align: center;
+      margin: 15px 0 25px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .characters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .character {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: white;
+      border-radius: 20px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 5px 20px #aab2d522;
+      transition: transform 0.2s;
+    }
+
+    .character:active {
+      transform: scale(0.96);
+    }
+
+    .character .icon {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      background: #edf2ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 45px;
+      overflow: hidden;
+    }
+
+    .character.runo .icon {
+      background: #fff0f3;
+    }
+
+    .character h2 {
+      font-size: 19px;
+      margin: 13px 0 5px;
+    }
+
+    .character p {
+      font-size: 11px;
+      color: #9295a8;
+      margin: 0 0 8px;
+    }
+
+    .character .button {
+      display: block;
+      padding: 10px 5px;
+      border-radius: 12px;
+      background: #718bd4;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .runo .button {
+      background: #d98da7;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 45px;
+      font-size: 11px;
+      color: #a0a2b0;
+    }
+
+    @media (max-width: 350px) {
+      .characters {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <h1>AI Prompt Studio</h1>
+      <p>ORIGINAL CHARACTER PROMPT GENERATOR</p>
+    </header>
+
+    <div class="intro">
+      今日はどちらの子のイラストを作りますか？
+    </div>
+
+    <section class="characters">
+
+      <a href="miruha/" class="character">
+        <div class="icon">💙</div>
+        <h2>碧葉</h2>
+        <p>Miruha Prompt Generator</p>
+        <span class="button">碧葉を選択</span>
+      </a>
+
+      <a href="runo/" class="character runo">
+        <div class="icon">🎀</div>
+        <h2>琉乃</h2>
+        <p>Runo Prompt Generator</p>
+        <span class="button">琉乃を選択</span>
+      </a>
+
+    </section>
+
+    <footer>
+      AI Prompt Studio
+    </footer>
+
+  </main>
+</body>
+</html>
