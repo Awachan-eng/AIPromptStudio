@@ -83,6 +83,38 @@ footer{text-align:center;padding:25px;color:#9aa8be;font-size:11px}
 <select id="outfit"><option value="">おまかせ</option></select>
 <div class="notice">季節に合ったおすすめ衣装が表示されます。</div>
 
+<label>髪飾り・アクセサリー</label>
+<select id="accessory">
+<option value="">おまかせ</option>
+<option value="white ribbon hair accessory">白いリボン</option>
+<option value="blue ribbon hair accessory">青いリボン</option>
+<option value="flower hair ornament">花の髪飾り</option>
+<option value="pearl hairpins">パールのヘアピン</option>
+<option value="small crown">小さな王冠</option>
+<option value="lace headpiece">レースのヘッドドレス</option>
+<option value="fluffy scrunchie">ふわふわのシュシュ</option>
+<option value="star-shaped hair accessory">星型の髪飾り</option>
+<option value="cute headband">カチューシャ</option>
+<option value="no hair accessories">髪飾りなし</option>
+</select>
+
+<label>小物・持ち物</label>
+<select id="prop">
+<option value="">おまかせ</option>
+<option value="holding a cute plush toy">ぬいぐるみ</option>
+<option value="holding a beautiful bouquet">花束</option>
+<option value="holding an open book">本</option>
+<option value="holding handmade sweets">手作りのお菓子</option>
+<option value="holding a cute mug">マグカップ</option>
+<option value="holding a large gift box">大きなプレゼント箱</option>
+<option value="holding a transparent umbrella">傘</option>
+<option value="holding a camera">カメラ</option>
+<option value="holding colorful balloons">風船</option>
+<option value="holding a picnic basket">バスケット</option>
+<option value="carrying a cute handbag">かごバッグ</option>
+<option value="holding a magical lantern">魔法のランタン</option>
+</select>
+
 <label>ポーズ・動作</label>
 <select id="pose">
 <option value="">おまかせ</option>
@@ -248,7 +280,7 @@ const commonOutfits=[
   ["エプロン姿","a cute apron over a casual outfit"]
 ];
 
-// 春の衣装
+// 季節別衣装
 const seasonalOutfits={
   spring:[
     ["花柄ワンピース","a delicate floral dress"],
@@ -289,6 +321,7 @@ const seasonalOutfits={
   ]
 };
 
+// 個性的なシーン案
 const creativeIdeas={
   spring:[
     ["桜の雲を集める","collecting fluffy cherry blossom clouds","a magical sky above a spring garden","reaching out to catch a floating blossom","a delighted smile"],
@@ -320,12 +353,38 @@ const creativeIdeas={
   ]
 };
 
+// ランダム生成用の選択肢
 const choices={
   place:["a cozy cafe","a beautiful flower garden","a charming bookstore","a magical fantasy library","a peaceful seaside","a beautiful greenhouse","a colorful amusement park"],
   pose:["carefully arranging objects","looking up curiously","holding a beautiful object with both hands","reaching out excitedly","working carefully with both hands","sitting comfortably"],
   expression:["a cheerful smile","a thoughtful expression","a serious and focused expression","a curious expression with wide eyes","a gentle smile","a surprised expression"],
   angle:["front view","high angle view","low angle view","three-quarter view"],
-  composition:["full body shot","upper body shot","wide environmental shot"]
+  composition:["full body shot","upper body shot","wide environmental shot"],
+  accessory:[
+    "white ribbon hair accessory",
+    "blue ribbon hair accessory",
+    "flower hair ornament",
+    "pearl hairpins",
+    "small crown",
+    "lace headpiece",
+    "fluffy scrunchie",
+    "star-shaped hair accessory",
+    "cute headband"
+  ],
+  prop:[
+    "holding a cute plush toy",
+    "holding a beautiful bouquet",
+    "holding an open book",
+    "holding handmade sweets",
+    "holding a cute mug",
+    "holding a large gift box",
+    "holding a transparent umbrella",
+    "holding a camera",
+    "holding colorful balloons",
+    "holding a picnic basket",
+    "carrying a cute handbag",
+    "holding a magical lantern"
+  ]
 };
 
 function updateScenes(){
@@ -341,7 +400,6 @@ function updateScenes(){
   seasons.forEach(s=>{
     const group=document.createElement("optgroup");
     group.label={spring:"🌸 春のイベント",summer:"🌻 夏のイベント",autumn:"🍁 秋のイベント",winter:"❄️ 冬のイベント"}[s];
-
     seasonalScenes[s].forEach(item=>{
       const option=document.createElement("option");
       option.value=item[1];
@@ -370,7 +428,6 @@ function updateOutfits(){
   seasons.forEach(s=>{
     const group=document.createElement("optgroup");
     group.label={spring:"🌸 春のおすすめ衣装",summer:"🌻 夏のおすすめ衣装",autumn:"🍁 秋のおすすめ衣装",winter:"❄️ 冬のおすすめ衣装"}[s];
-
     seasonalOutfits[s].forEach(item=>addOutfitOption(group,item));
     select.appendChild(group);
   });
@@ -407,9 +464,12 @@ function makePrompt(data){
   if(data.season){
     parts.push({spring:"spring atmosphere",summer:"summer atmosphere",autumn:"autumn atmosphere",winter:"winter atmosphere"}[data.season]);
   }
+
   if(data.place)parts.push(data.place);
   if(data.scene)parts.push(data.scene);
   if(data.outfit)parts.push("wearing "+data.outfit);
+  if(data.accessory)parts.push(data.accessory);
+  if(data.prop)parts.push(data.prop);
   if(data.pose)parts.push(data.pose);
   if(data.expression)parts.push(data.expression);
   if(data.angle)parts.push(data.angle);
@@ -417,6 +477,7 @@ function makePrompt(data){
   if(data.custom)parts.push(data.custom);
 
   parts.push("soft and fluffy atmosphere","beautiful detailed illustration");
+
   return parts.join(", ");
 }
 
@@ -426,6 +487,8 @@ function readForm(){
     place:$("place").value,
     scene:$("scene").value,
     outfit:$("outfit").value,
+    accessory:$("accessory").value,
+    prop:$("prop").value,
     pose:$("pose").value,
     expression:$("expression").value,
     angle:$("angle").value,
@@ -455,6 +518,7 @@ function pick(array){
 
 function randomGenerate(){
   const season=$("season").value||pick(["spring","summer","autumn","winter"]);
+
   $("season").value=season;
   updateScenes();
   updateOutfits();
@@ -464,6 +528,8 @@ function randomGenerate(){
     place:pick(choices.place),
     scene:pick([...commonScenes,...seasonalScenes[season]])[1],
     outfit:pick([...commonOutfits,...seasonalOutfits[season]])[1],
+    accessory:pick(choices.accessory),
+    prop:pick(choices.prop),
     pose:pick(choices.pose),
     expression:pick(choices.expression),
     angle:pick(choices.angle),
@@ -474,6 +540,8 @@ function randomGenerate(){
   $("scene").value=data.scene;
   $("place").value=data.place;
   $("outfit").value=data.outfit;
+  $("accessory").value=data.accessory;
+  $("prop").value=data.prop;
   $("pose").value=data.pose;
   $("expression").value=data.expression;
   $("angle").value=data.angle;
@@ -486,6 +554,7 @@ function randomGenerate(){
 function suggestScene(){
   const season=$("season").value;
   const pool=season?creativeIdeas[season]:Object.values(creativeIdeas).flat();
+
   currentIdea=pick(pool);
 
   $("idea").style.display="block";
@@ -495,6 +564,7 @@ function suggestScene(){
 
 function applyIdea(){
   if(!currentIdea)return;
+
   const data=readForm();
   data.scene=currentIdea[1];
   data.place=currentIdea[2];
@@ -507,6 +577,7 @@ function applyIdea(){
 
 async function copyPrompt(){
   if(!currentPrompt){alert("先にプロンプトを生成してください。");return}
+
   try{
     await navigator.clipboard.writeText(currentPrompt);
     alert("コピーしました！");
@@ -523,12 +594,17 @@ async function copyPrompt(){
 
 function saveFavorite(){
   if(!currentPrompt){alert("先にプロンプトを生成してください。");return}
+
   const favorites=getSaved(STORAGE.favorites);
+
   if(favorites.some(item=>item.prompt===currentPrompt)){
-    alert("すでにお気に入りに登録されています。");return;
+    alert("すでにお気に入りに登録されています。");
+    return;
   }
+
   favorites.unshift({prompt:currentPrompt,date:new Date().toLocaleString("ja-JP")});
   setSaved(STORAGE.favorites,favorites);
+
   alert("お気に入りに保存しました！");
   showTab("favorites");
 }
@@ -569,6 +645,7 @@ function escapeHTML(str){
 function loadItem(index,tab){
   const key=tab==="favorites"?STORAGE.favorites:STORAGE.history;
   const items=getSaved(key);
+
   if(items[index]){
     showPrompt(items[index].prompt);
     $("resultSection").scrollIntoView({behavior:"smooth"});
@@ -578,17 +655,23 @@ function loadItem(index,tab){
 async function copyItem(index,tab){
   const key=tab==="favorites"?STORAGE.favorites:STORAGE.history;
   const items=getSaved(key);
+
   if(!items[index])return;
+
   try{
     await navigator.clipboard.writeText(items[index].prompt);
     alert("コピーしました！");
-  }catch(e){alert("コピーできませんでした。")}
+  }catch(e){
+    alert("コピーできませんでした。");
+  }
 }
 
 function deleteItem(index,tab){
   if(!confirm("このデータを削除しますか？"))return;
+
   const key=tab==="favorites"?STORAGE.favorites:STORAGE.history;
   const items=getSaved(key);
+
   items.splice(index,1);
   setSaved(key,items);
   showTab(tab);
@@ -598,5 +681,6 @@ updateScenes();
 updateOutfits();
 showTab("favorites");
 </script>
+
 </body>
 </html>
